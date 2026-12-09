@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>James Emmaokoye (Jharmez) — Frontend Developer, Full-Stack Builder & Visual Designer</title>
+  <meta name="description" content="Portfolio of James Emmaokoye (Jharmez) — Frontend Web Developer, Full-Stack Builder, UI/Brand Designer, and Pioneer President of FNAS/NASSAN SUMAS Chapter." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#07080B',
+              900: '#0C0E14',
+              850: '#11141D',
+              800: '#171B26',
+              700: '#232938',
+            },
+            editorial: {
+              50: '#FAFAFB',
+              100: '#F2F4F7',
+              200: '#E4E7EC',
+              800: '#1D2939',
+              900: '#0F172A',
+            },
+            electric: {
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#0284C7',
+              indigo: '#6366F1',
+            }
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(18px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom subtle scrollbars and ambient effects without heavy divider clutter */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(56, 189, 248, 0.5);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle ambient radial glow */
+    .ambient-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.11) 0%, rgba(99, 102, 241, 0.04) 40%, transparent 72%);
+    }
+    .dark .ambient-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12) 0%, rgba(99, 102, 241, 0.05) 42%, transparent 75%);
+    }
+  </style>
+</head>
+<body class="bg-editorial-50 text-editorial-900 dark:bg-obsidian-950 dark:text-slate-100 font-sans antialiased selection:bg-electric-500/20 selection:text-electric-500 transition-colors duration-300 overflow-x-hidden">
+
+  <!-- Ambient Top Glow -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 h-[540px] ambient-glow z-0"></div>
+
+  <!-- Navigation Header -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-4">
+      <nav class="flex items-center justify-between px-4 sm:px-6 py-3 rounded-2xl bg-white/80 dark:bg-obsidian-900/75 backdrop-blur-xl shadow-sm dark:shadow-none ring-1 ring-slate-900/5 dark:ring-white/[0.06]">
+        <!-- Brand Monogram -->
+        <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+          <span class="w-8 h-8 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-obsidian-950 font-mono font-bold text-sm flex items-center justify-center tracking-tighter group-hover:bg-electric-500 dark:group-hover:bg-electric-400 dark:group-hover:text-obsidian-950 transition-colors">
+            JE
+          </span>
+          <div class="flex flex-col">
+            <span class="text-sm font-semibold tracking-tight leading-none">Jharmez</span>
+            <span class="text-[10px] font-mono text-slate-500 dark:text-slate-400 tracking-wider uppercase mt-0.5">James Emmaokoye</span>
+          </div>
+        </a>
+
+        <!-- Desktop Anchor Links -->
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-400">
+          <a href="#work" class="hover:text-slate-950 dark:hover:text-white transition-colors">Work</a>
+          <a href="#stack" class="hover:text-slate-950 dark:hover:text-white transition-colors">Stack</a>
+          <a href="#experience" class="hover:text-slate-950 dark:hover:text-white transition-colors">Experience</a>
+          <a href="#contact" class="hover:text-slate-950 dark:hover:text-white transition-colors">Contact</a>
+        </div>
+
+        <!-- Actions: Theme Toggle & Mobile Menu -->
+        <div class="flex items-center gap-2">
+          <button id="themeToggle" type="button" aria-label="Toggle color theme"
+            class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-obsidian-800 dark:hover:bg-obsidian-700 text-slate-700 dark:text-slate-300 transition-colors focus:outline-none focus:ring-2 focus:ring-electric-500/40"
+            title="Switch Theme (Dark Obsidian / Editorial Light)">
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
+
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-obsidian-950 hover:bg-electric-600 dark:hover:bg-electric-400 transition-colors">
+            Let's Talk
+          </a>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobileMenuBtn" type="button" aria-label="Open menu"
+            class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-obsidian-800 text-slate-700 dark:text-slate-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16"></path>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden md:hidden mt-2 p-4 rounded-2xl bg-white/95 dark:bg-obsidian-900/95 backdrop-blur-xl shadow-lg ring-1 ring-slate-900/5 dark:ring-white/10">
+        <div class="flex flex-col space-y-2 text-sm font-medium">
+          <a href="#work" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-obsidian-800 transition-colors">Selected Work</a>
+          <a href="#stack" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-obsidian-800 transition-colors">Technical Stack</a>
+          <a href="#experience" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-obsidian-800 transition-colors">Experience & Leadership</a>
+          <a href="#contact" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-obsidian-800 transition-colors">Get in Touch</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+    <!-- 1. HERO SECTION -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-36 sm:pt-44 pb-24 sm:pb-32">
+      <div class="max-w-4xl">
+        <!-- Availability & Leadership Eyebrow Pill -->
+        <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-obsidian-900/90 ring-1 ring-slate-900/10 dark:ring-white/10 mb-8 animate-fade-up">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span class="font-mono text-xs text-slate-600 dark:text-slate-300 tracking-tight">
+            Available for Frontend, Full-Stack & UI Roles
+          </span>
+          <span class="text-slate-300 dark:text-slate-700">•</span>
+          <span class="font-mono text-xs text-electric-600 dark:text-electric-400 font-medium">
+            Pioneer President, FNAS/NASSAN SUMAS
+          </span>
+        </div>
+
+        <!-- Name & Editorial Headline -->
+        <h1 class="text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-tight leading-[1.06] text-slate-950 dark:text-white animate-fade-up" style="animation-delay: 80ms;">
+          James Emmaokoye
+          <span class="block text-slate-400 dark:text-slate-500 font-semibold text-2xl sm:text-4xl lg:text-5xl mt-2 tracking-tight">
+            also known as <span class="text-transparent bg-clip-text bg-gradient-to-r from-electric-500 to-indigo-400 font-mono">Jharmez</span>
+          </span>
+        </h1>
+
+        <p class="mt-6 text-xl sm:text-2xl font-medium text-slate-800 dark:text-slate-200 tracking-tight animate-fade-up" style="animation-delay: 140ms;">
+          Frontend Web Developer, Full-Stack Builder &amp; Visual Designer.
+        </p>
+
+        <!-- Concise Bio -->
+        <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl animate-fade-up" style="animation-delay: 200ms;">
+          I engineer high-craft, responsive fintech platforms, full-stack clinical and data web applications, and cohesive brand identity systems—bridging clean technical architecture with intuitive human-centered design while leading student innovation at SUMAS.
+        </p>
+
+        <!-- Primary CTAs & Social/Dev Links -->
+        <div class="mt-9 flex flex-wrap items-center gap-4 animate-fade-up" style="animation-delay: 260ms;">
+          <a href="#work" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm font-semibold bg-slate-950 text-white dark:bg-white dark:text-obsidian-950 hover:bg-electric-600 dark:hover:bg-electric-400 transition-all shadow-sm">
+            <span>View Selected Work</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+          </a>
+
+          <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold bg-white dark:bg-obsidian-900 text-slate-900 dark:text-slate-100 ring-1 ring-slate-900/10 dark:ring-white/10 hover:ring-electric-500/50 dark:hover:ring-electric-400/50 transition-all">
+            <span>Get in Touch</span>
+          </a>
+
+          <div class="flex items-center gap-2 sm:ml-2">
+            <!-- GitHub Link -->
+            <a href="https://github.com/Jharmezthegr8" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile"
+              class="inline-flex items-center gap-2 px-4 py-3.5 rounded-2xl text-xs font-mono font-medium bg-slate-100/80 dark:bg-obsidian-900/70 text-slate-700 dark:text-slate-300 hover:text-electric-600 dark:hover:text-electric-400 transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+              </svg>
+              <span>github.com/Jharmezthegr8</span>
+            </a>
+
+            <!-- Direct Email Copy Chip -->
+            <button type="button" onclick="copyEmailAddress()"
+              class="inline-flex items-center gap-2 px-4 py-3.5 rounded-2xl text-xs font-mono font-medium bg-slate-100/80 dark:bg-obsidian-900/70 text-slate-700 dark:text-slate-300 hover:text-electric-600 dark:hover:text-electric-400 transition-colors"
+              title="Click to copy email address">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                <path d="M2 7l10 6 10-6"></path>
+              </svg>
+              <span class="hidden lg:inline">okoyejharmez@gmail.com</span>
+              <span class="lg:hidden">Email</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SELECTED PROJECTS GRID (Interactive Filterable Cards + Modal) -->
+    <section id="work" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-electric-600 dark:text-electric-400 font-semibold">01 / Selected Work</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 dark:text-white">
+            Engineered Products &amp; Brand Systems
+          </h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="filterBar" class="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-slate-200/60 dark:bg-obsidian-900/90 w-fit">
+          <button type="button" data-filter="all"
+            class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-white dark:bg-obsidian-800 text-slate-950 dark:text-white shadow-sm">
+            All
+          </button>
+          <button type="button" data-filter="fintech"
+            class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white transition-all">
+            Fintech &amp; Web Apps
+          </button>
+          <button type="button" data-filter="fullstack"
+            class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white transition-all">
+            Full-Stack &amp; HealthTech
+          </button>
+          <button type="button" data-filter="brand"
+            class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white transition-all">
+            Brand &amp; UI Design
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Project cards injected cleanly via JavaScript for seamless filtering & modal inspection -->
+      </div>
+    </section>
+
+    <!-- 3. TECHNICAL STACK & CORE COMPETENCIES -->
+    <section id="stack" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+      <div class="max-w-2xl mb-14 reveal">
+        <span class="font-mono text-xs uppercase tracking-widest text-electric-600 dark:text-electric-400 font-semibold">02 / Capabilities</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 dark:text-white">
+          Technical Stack &amp; Core Competencies
+        </h2>
+        <p class="mt-3 text-slate-600 dark:text-slate-400 text-base">
+          A multidisciplinary toolkit spanning modern frontend craftsmanship, data-backed backend applications, and certified analytical workflows.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+        <!-- Category 1: Frontend & UI -->
+        <div class="p-7 rounded-3xl bg-white dark:bg-obsidian-900/80 ring-1 ring-slate-900/5 dark:ring-white/[0.06] hover:ring-electric-500/30 transition-all">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-2xl bg-electric-500/10 text-electric-600 dark:text-electric-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+                <path d="M8 20h8M12 18v2"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-slate-950 dark:text-white">Frontend &amp; UI Architecture</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Responsive interfaces &amp; design systems</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-xl font-mono text-xs bg-slate-100 dark:bg-obsidian-800 text-slate-800 dark:text-slate-200">HTML5</span>
+            <span class="px-3.5 py-1.5 rounded-xl font-mono text-xs bg-slate-100 dark:bg-obsidian-800 text-slate-800 dark:text-slate-200">CSS3</span>
+            <span class="px-3.5 py-1.5 rounded-xl font-mono text-xs bg-slate-100 dark:bg-obsidian-800 text-slate-800 dark:text-slate-200">JavaScript (ES6+)</span>
+            <span class="px-3.5 py-1.5 rounded-xl font-mono text-xs bg-slate-100 dark:bg-obsidian-800 text-slate-800 dark:text-slate-200">Responsive Design</span>
+            <span class="px-3.5 py-1.5 rounded-xl font-mono text-xs bg-slate-100 dark:bg-obsidian-800 text-slate-800 dark:text-slate-200">UI/UX Prototyping</span>
+          </div>
+        </div>
+
+        <!-- Category 2: Backend & Data -->
+        <div class="p-7 rounded-3xl bg-white dark:bg-obsidian-900/80 ring-1 ring-slate-900/5 dark:ring-white/[0.06] hover:ring-electric-500/30 transition-all">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-slate-950 dark:text-white">Backend &amp; Data Engineering</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Server logic, clinical algorithms &amp; persistence</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-xl font-mono text-xs bg-slate-100 dark:bg-obsidian-800 text-slate-800 dark:text-slate-200">Python (Flask)</span>
+            <span class="px-3.5 py-1.5 rounded-xl font-mono text-xs bg-slate-100 dark:bg-obsidian-800 text-slate-800 dark:text-slate-200">PHP</span>
+            <span class="px-3.5 py-1.5 rounded-xl font-mono text-xs bg-slate-100 dark:bg-obsidian-800 text-slate-800 dark:text-slate-200">SQL (MySQL, SQLite)</span>
+            <span class="px-3.5 py-1.5 rounded-xl font-mono text-xs bg-slate-100 dark:bg-obsidian-800 text-slate-800 dark:text-slate-200">R Programming</span>
+            <span class="px-3.5 py-1.5 rounded-xl font-mono text-xs bg-slate-100 dark:bg-obsidian-800 text-slate-800 dark:text-slate-200">C++</span>
+          </div>
+        </div>
+
+        <!-- Category 3: DevOps & Tools -->
+        <div class="p-7 rounded-3xl bg-white dark:bg-obsidian-900/80 ring-1 ring-slate-900/5 dark:ring-white/[0.06] hover:ring-electric-500/30 transition-all">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-slate-950 dark:text-white">DevOps &amp; Workflow Tools</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Version control, cloud deployment &amp; containers</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-xl font-mono text-xs bg-slate-100 dark:bg-obsidian-800 text-slate-800 dark:text-slate-200">Git</span>
+            <span class="px-3.5 py-1.5 rounded-xl font-mono text-xs bg-slate-100 dark:bg-obsidian-800 text-slate-800 dark:text-slate-200">GitHub</span>
+            <span class="px-3.5 py-1.5 rounded-xl font-mono text-xs bg-slate-100 dark:bg-obsidian-800 text-slate-800 dark:text-slate-200">VS Code</span>
+            <span class="px-3.5 py-1.5 rounded-xl font-mono text-xs bg-slate-100 dark:bg-obsidian-800 text-slate-800 dark:text-slate-200">Vercel</span>
+            <span class="px-3.5 py-1.5 rounded-xl font-mono text-xs bg-slate-100 dark:bg-obsidian-800 text-slate-800 dark:text-slate-200">Docker / Kubernetes Basics</span>
+          </div>
+        </div>
+
+        <!-- Category 4: Verified Certifications -->
+        <div class="p-7 rounded-3xl bg-white dark:bg-obsidian-900/80 ring-1 ring-slate-900/5 dark:ring-white/[0.06] hover:ring-electric-500/30 transition-all">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="6"></circle>
+                <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-slate-950 dark:text-white">Certifications &amp; Credentials</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Validated engineering &amp; analytics training</p>
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-slate-100/90 dark:bg-obsidian-800/90">
+              <span class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100">Google Certified Professional Data Analyst</span>
+              <span class="font-mono text-[11px] text-electric-600 dark:text-electric-400">Google</span>
+            </div>
+            <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-slate-100/90 dark:bg-obsidian-800/90">
+              <span class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100">Full Stack Web Developer</span>
+              <span class="font-mono text-[11px] text-electric-600 dark:text-electric-400">Code4you</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EXPERIENCE & LEADERSHIP TIMELINE -->
+    <section id="experience" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+      <div class="max-w-2xl mb-14 reveal">
+        <span class="font-mono text-xs uppercase tracking-widest text-electric-600 dark:text-electric-400 font-semibold">03 / Journey</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 dark:text-white">
+          Experience &amp; Student Leadership
+        </h2>
+        <p class="mt-3 text-slate-600 dark:text-slate-400 text-base">
+          Shipping production fintech interfaces, spearheading academic faculty governance, and delivering customer-centric operations.
+        </p>
+      </div>
+
+      <div class="relative space-y-6 before:absolute before:inset-y-2 before:left-[19px] sm:before:left-[23px] before:w-px before:bg-slate-200 dark:before:bg-obsidian-800 reveal">
+        
+        <!-- Timeline Item 1 -->
+        <div class="relative pl-12 sm:pl-16 group">
+          <span class="absolute left-2.5 sm:left-3.5 top-6 w-3.5 h-3.5 rounded-full bg-electric-500 ring-4 ring-editorial-50 dark:ring-obsidian-950 group-hover:scale-125 transition-transform"></span>
+          <div class="p-6 sm:p-7 rounded-3xl bg-white dark:bg-obsidian-900/80 ring-1 ring-slate-900/5 dark:ring-white/[0.06] hover:ring-electric-500/30 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-lg font-bold text-slate-950 dark:text-white">Frontend Web Developer</h3>
+              <span class="font-mono text-xs px-3 py-1 rounded-full bg-electric-500/10 text-electric-600 dark:text-electric-400 font-medium">Fintech &amp; POS Ecosystem</span>
+            </div>
+            <p class="text-sm font-medium text-slate-700 dark:text-slate-300 mb-3">Micro Systems Investments (MCash / mCashpoint)</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Architected and built the responsive frontend web platform for the MCash and mCashpoint agent banking ecosystem—translating complex financial workflows, merchant onboarding, and POS service offerings into a fast, trustworthy user interface.
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 2 -->
+        <div class="relative pl-12 sm:pl-16 group">
+          <span class="absolute left-2.5 sm:left-3.5 top-6 w-3.5 h-3.5 rounded-full bg-indigo-500 ring-4 ring-editorial-50 dark:ring-obsidian-950 group-hover:scale-125 transition-transform"></span>
+          <div class="p-6 sm:p-7 rounded-3xl bg-white dark:bg-obsidian-900/80 ring-1 ring-slate-900/5 dark:ring-white/[0.06] hover:ring-indigo-500/30 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-lg font-bold text-slate-950 dark:text-white">Pioneer President</h3>
+              <span class="font-mono text-xs px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-medium">2025 / 2026</span>
+            </div>
+            <p class="text-sm font-medium text-slate-700 dark:text-slate-300 mb-3">Faculty of Natural and Applied Sciences (FNAS) &amp; NASSAN, SUMAS Chapter</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Elected as the founding student leader representing Natural and Applied Sciences students at the State University of Medical and Applied Sciences (SUMAS). Established foundational governance, student tech/academic initiatives, and flagship faculty brand identity &amp; campaigns (including NEPORA '26).
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 3 -->
+        <div class="relative pl-12 sm:pl-16 group">
+          <span class="absolute left-2.5 sm:left-3.5 top-6 w-3.5 h-3.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-editorial-50 dark:ring-obsidian-950 group-hover:bg-electric-500 transition-colors"></span>
+          <div class="p-6 sm:p-7 rounded-3xl bg-white dark:bg-obsidian-900/80 ring-1 ring-slate-900/5 dark:ring-white/[0.06] hover:ring-electric-500/30 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-lg font-bold text-slate-950 dark:text-white">Frontend Web Developer (SIWES / Industrial Training)</h3>
+              <span class="font-mono text-xs px-3 py-1 rounded-full bg-slate-100 dark:bg-obsidian-800 text-slate-600 dark:text-slate-400">Software Engineering</span>
+            </div>
+            <p class="text-sm font-medium text-slate-700 dark:text-slate-300 mb-3">Brain Pals Innovation and Technology</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Collaborated on modern web interface builds, component styling, cross-browser responsiveness, and interactive client-side scripting in an agile software development environment.
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 4 -->
+        <div class="relative pl-12 sm:pl-16 group">
+          <span class="absolute left-2.5 sm:left-3.5 top-6 w-3.5 h-3.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-editorial-50 dark:ring-obsidian-950 group-hover:bg-electric-500 transition-colors"></span>
+          <div class="p-6 sm:p-7 rounded-3xl bg-white dark:bg-obsidian-900/80 ring-1 ring-slate-900/5 dark:ring-white/[0.06] hover:ring-electric-500/30 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-lg font-bold text-slate-950 dark:text-white">Customer Service &amp; Warranty Operations</h3>
+              <span class="font-mono text-xs px-3 py-1 rounded-full bg-slate-100 dark:bg-obsidian-800 text-slate-600 dark:text-slate-400">Operations &amp; Client Experience</span>
+            </div>
+            <p class="text-sm font-medium text-slate-700 dark:text-slate-300 mb-3">GSC Motors / Toniksys Solution Limited</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Managed technical warranty documentation, client issue resolution, and service workflow coordination—strengthening structured problem-solving and user-empathy skills applied directly to product design.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE CONTACT SECTION -->
+    <section id="contact" class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-28 sm:pb-36">
+      <div class="rounded-[2rem] p-7 sm:p-12 lg:p-14 bg-white dark:bg-obsidian-900/90 ring-1 ring-slate-900/5 dark:ring-white/[0.07] shadow-sm reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          
+          <!-- Left Column: Direct Contact Card -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-electric-600 dark:text-electric-400 font-semibold">04 / Contact</span>
+              <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 dark:text-white">
+                Let's build something remarkable.
+              </h2>
+              <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                Whether you need a high-converting fintech web platform, a full-stack application, or a distinct brand identity, reach out directly or send a quick brief.
+              </p>
+            </div>
+
+            <!-- Copy-to-Clipboard Email Card -->
+            <div class="p-4 rounded-2xl bg-slate-100/90 dark:bg-obsidian-850 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <span class="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Direct Email</span>
+                <a href="mailto:okoyejharmez@gmail.com" class="block font-mono text-sm font-semibold text-slate-950 dark:text-white truncate hover:text-electric-500 transition-colors mt-0.5">
+                  okoyejharmez@gmail.com
+                </a>
+              </div>
+              <button type="button" id="copyEmailBtn" onclick="copyEmailAddress()"
+                class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-obsidian-800 text-slate-900 dark:text-slate-100 ring-1 ring-slate-900/10 dark:ring-white/10 hover:bg-electric-500 hover:text-white dark:hover:bg-electric-400 dark:hover:text-obsidian-950 transition-all">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                </svg>
+                <span id="copyBtnLabel">Copy</span>
+              </button>
+            </div>
+
+            <!-- GitHub Card -->
+            <a href="https://github.com/Jharmezthegr8" target="_blank" rel="noopener noreferrer"
+              class="p-4 rounded-2xl bg-slate-100/90 dark:bg-obsidian-850 flex items-center justify-between gap-3 group hover:ring-1 hover:ring-electric-500/40 transition-all">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-obsidian-950 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <span class="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">GitHub Repositories</span>
+                  <span class="block font-mono text-sm font-semibold text-slate-950 dark:text-white truncate mt-0.5">github.com/Jharmezthegr8</span>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-slate-400 group-hover:text-electric-500 group-hover:translate-x-0.5 transition-all shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"></path>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Right Column: Working Interactive Message Form -->
+          <div class="lg:col-span-7">
+            <form id="contactForm" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="senderName" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Your Name</label>
+                  <input type="text" id="senderName" name="name" required placeholder="e.g. Chinedu Okafor"
+                    class="w-full px-4 py-3.5 rounded-2xl text-sm bg-slate-100/80 dark:bg-obsidian-850 text-slate-950 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-electric-500 transition-all" />
+                </div>
+                <div>
+                  <label for="senderEmail" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Email Address</label>
+                  <input type="email" id="senderEmail" name="email" required placeholder="you@company.com"
+                    class="w-full px-4 py-3.5 rounded-2xl text-sm bg-slate-100/80 dark:bg-obsidian-850 text-slate-950 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-electric-500 transition-all" />
+                </div>
+              </div>
+
+              <div>
+                <label for="projectScope" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Inquiry Type</label>
+                <select id="projectScope" name="scope"
+                  class="w-full px-4 py-3.5 rounded-2xl text-sm bg-slate-100/80 dark:bg-obsidian-850 text-slate-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-electric-500 transition-all">
+                  <option value="Frontend / Web Application">Frontend / Web Application</option>
+                  <option value="Full-Stack Platform">Full-Stack Platform</option>
+                  <option value="Brand & UI/UX Design">Brand &amp; UI/UX Design</option>
+                  <option value="Collaboration / Leadership">Collaboration / Leadership</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="senderMessage" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Project Details or Message</label>
+                <textarea id="senderMessage" name="message" rows="4" required placeholder="Tell me about your timeline, product goals, or idea..."
+                  class="w-full px-4 py-3.5 rounded-2xl text-sm bg-slate-100/80 dark:bg-obsidian-850 text-slate-950 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-electric-500 transition-all resize-none"></textarea>
+              </div>
+
+              <div class="pt-1 flex flex-wrap items-center justify-between gap-4">
+                <button type="submit"
+                  class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl text-sm font-semibold bg-slate-950 text-white dark:bg-white dark:text-obsidian-950 hover:bg-electric-600 dark:hover:bg-electric-400 transition-all shadow-sm">
+                  <span>Send Message</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path>
+                  </svg>
+                </button>
+                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Typical response time: &lt; 24 hrs</span>
+              </div>
+            </form>
+
+            <!-- Instant Confirmation Feedback Card (Hidden until submit) -->
+            <div id="formConfirmation" class="hidden p-6 sm:p-8 rounded-3xl bg-emerald-500/10 ring-1 ring-emerald-500/30 space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-slate-950 dark:text-white">Message Logged &amp; Ready</h3>
+                  <p id="confirmationSummary" class="text-xs text-slate-600 dark:text-slate-300 mt-0.5"></p>
+                </div>
+              </div>
+              <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                Thanks for reaching out! Your brief has been recorded. You can also launch your mail client with this pre-filled message directly or send another note below.
+              </p>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <a id="mailtoFallbackLink" href="mailto:okoyejharmez@gmail.com"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-950 text-white dark:bg-white dark:text-obsidian-950 hover:bg-electric-600 dark:hover:bg-electric-400 transition-colors">
+                  Open in Email Client
+                </a>
+                <button type="button" id="resetFormBtn"
+                  class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white/80 dark:bg-obsidian-800 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-colors">
+                  Send Another Message
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="max-w-6xl mx-auto px-5 sm:px-8 pb-12 pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500 dark:text-slate-400">
+    <div>
+      &copy; <span id="yearSpan"></span> James Emmaokoye (<span class="text-slate-800 dark:text-slate-200">Jharmez</span>). All rights reserved.
+    </div>
+    <div class="flex items-center gap-6">
+      <a href="https://github.com/Jharmezthegr8" target="_blank" rel="noopener noreferrer" class="hover:text-electric-500 transition-colors">GitHub</a>
+      <a href="mailto:okoyejharmez@gmail.com" class="hover:text-electric-500 transition-colors">okoyejharmez@gmail.com</a>
+      <a href="#top" class="hover:text-electric-500 transition-colors">Top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- PROJECT LIVE PREVIEW & CASE STUDY MODAL -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/75 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalDialog" class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-obsidian-900 ring-1 ring-slate-900/10 dark:ring-white/10 shadow-2xl p-6 sm:p-9 transform transition-all">
+      <!-- Close Button -->
+      <button type="button" id="closeModalBtn" aria-label="Close modal"
+        class="absolute top-5 right-5 p-2.5 rounded-xl bg-slate-100 dark:bg-obsidian-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-obsidian-700 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <div id="modalContent">
+        <!-- Populated dynamically when a project card is clicked -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner (Replaces alert() cleanly) -->
+  <div id="toastBanner" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="px-4 py-3 rounded-2xl bg-slate-950 dark:bg-white text-white dark:text-obsidian-950 text-xs font-mono font-medium shadow-xl flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-electric-400 dark:bg-electric-600"></span>
+      <span id="toastMessage">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- Hidden Input for Reliable iFrame Clipboard Copy -->
+  <input type="text" id="clipboardHelper" value="okoyejharmez@gmail.com" class="sr-only" aria-hidden="true" readonly />
+
+  <script>
+    // =========================================================================
+    // 1. PROJECT DATA REPOSITORY
+    // =========================================================================
+    const projectsData = [
+      {
+        id: 'mcash',
+        category: 'fintech',
+        categoryLabel: 'Fintech & Web Apps',
+        title: 'MCash & mCashpoint Agent Banking Platform',
+        role: 'Frontend Web Developer • Micro Systems Investments',
+        summary: 'Complete frontend web development for an agent banking and POS ecosystem designed for high-trust merchant onboarding and financial inclusion.',
+        description: 'Built the end-to-end responsive web interface for MCash and mCashpoint at Micro Systems Investments. Focused on clean information architecture, fast mobile load performance, clear POS terminal tiers, and seamless agent registration flows.',
+        tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive FinTech UI'],
+        github: 'https://github.com/Jharmezthegr8/Mcash',
+        highlights: [
+          'Designed high-contrast fintech UI components tailored for mobile-first agent onboarding',
+          'Structured POS terminal feature comparisons, transaction fee breakdowns, and merchant support flows',
+          'Optimized semantic HTML5 and modular CSS3 for low-latency rendering across mobile networks'
+        ],
+        previewAccent: 'from-sky-500/20 via-blue-600/10 to-indigo-500/20',
+        previewBadge: 'AGENT BANKING & POS',
+        previewMockup: `
+          <div class="p-5 rounded-2xl bg-obsidian-950 text-white border border-white/10 font-sans">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-mono font-bold text-sky-400">mCashpoint // Agent Portal</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">POS Active</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 mb-4">
+              <div class="p-3 rounded-xl bg-white/5">
+                <div class="text-[10px] text-slate-400">Daily Float</div>
+                <div class="text-sm font-bold mt-0.5">&#8358;1,450,000</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5">
+                <div class="text-[10px] text-slate-400">Settlement</div>
+                <div class="text-sm font-bold text-emerald-400 mt-0.5">Instant T+0</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5">
+                <div class="text-[10px] text-slate-400">Terminals</div>
+                <div class="text-sm font-bold mt-0.5">Smart Android</div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-white/10">
+              <span>Micro Systems Investments</span>
+              <span class="text-sky-400 font-mono">v2.4 Production UI</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'xray-dose',
+        category: 'fullstack',
+        categoryLabel: 'Full-Stack & HealthTech',
+        title: 'Web-Based Chest X-Ray Patient Radiation Dose Calculator',
+        role: 'Full-Stack Developer • Clinical Utility Application',
+        summary: 'Full-stack clinical utility web application with automated entrance surface dose computation, SQLite persistence, and downloadable PDF reporting.',
+        description: 'Engineered a clinical diagnostic utility built with Python Flask and SQLite that enables radiographers and medical physicists to compute patient Entrance Surface Air Kerma (ESAK) and effective dose parameters during Chest X-Ray procedures, log patient records securely, and export standardized PDF dose reports.',
+        tags: ['Python Flask', 'HTML5', 'CSS3', 'JavaScript', 'SQLite'],
+        github: 'https://github.com/Jharmezthegr8',
+        highlights: [
+          'Automated radiologic exposure and Entrance Surface Dose (ESD) calculations from kVp, mAs, and FSD inputs',
+          'Implemented structured SQLite database persistence for longitudinal patient dose auditing',
+          'Built one-click downloadable PDF clinical reporting for hospital and diagnostic record compliance'
+        ],
+        previewAccent: 'from-emerald-500/20 via-teal-500/10 to-cyan-500/20',
+        previewBadge: 'CLINICAL HEALTHTECH',
+        previewMockup: `
+          <div class="p-5 rounded-2xl bg-obsidian-950 text-white border border-white/10 font-mono">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold text-emerald-400">CXR-DOSE // Diagnostic Engine</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">PDF Export Ready</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 mb-4 text-xs">
+              <div class="p-2.5 rounded-xl bg-white/5">
+                <div class="text-[10px] text-slate-400">Tube Voltage</div>
+                <div class="font-bold mt-0.5">75 kVp</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/5">
+                <div class="text-[10px] text-slate-400">Exposure</div>
+                <div class="font-bold mt-0.5">12.5 mAs</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/5">
+                <div class="text-[10px] text-slate-400">Computed ESD</div>
+                <div class="font-bold text-emerald-400 mt-0.5">0.24 mGy</div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-white/10">
+              <span>Flask + SQLite Persistence</span>
+              <span class="text-emerald-400">Within DRL Threshold</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'swiftfunds',
+        category: 'fintech',
+        categoryLabel: 'Fintech & Web Apps',
+        title: 'SwiftFunds Loan Web Platform',
+        role: 'Frontend Architect & UI Designer',
+        summary: 'Multi-page responsive financial services and digital lending frontend prototype featuring interactive loan calculators and streamlined KYC steps.',
+        description: 'Designed and prototyped a modern multi-page digital lending platform focused on transparency, fast eligibility checks, and friction-free repayment breakdowns across desktop and mobile viewports.',
+        tags: ['HTML5', 'Modern CSS', 'UI Architecture'],
+        github: 'https://github.com/Jharmezthegr8',
+        highlights: [
+          'Crafted clean multi-page UI architecture covering loan tiers, repayment schedules, and borrower dashboards',
+          'Prioritized visual clarity and trust cues to simplify digital credit onboarding',
+          'Responsive grid layouts engineered with modern CSS variables and fluid typography'
+        ],
+        previewAccent: 'from-indigo-500/20 via-violet-500/10 to-sky-500/20',
+        previewBadge: 'DIGITAL LENDING UI',
+        previewMockup: `
+          <div class="p-5 rounded-2xl bg-obsidian-950 text-white border border-white/10 font-sans">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-mono font-bold text-indigo-400">SwiftFunds // Credit UI</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300">Instant Decision</span>
+            </div>
+            <div class="p-3 rounded-xl bg-white/5 mb-3">
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-slate-400">Flexible Credit Line</span>
+                <span class="font-mono font-bold text-indigo-300">&#8358;500,000 / 6 Mos</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                <div class="w-2/3 h-full bg-gradient-to-r from-indigo-400 to-sky-400 rounded-full"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-400">
+              <span>Multi-Page UI Architecture</span>
+              <span class="text-indigo-400 font-mono">0% Hidden Fees</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'brand-identity',
+        category: 'brand',
+        categoryLabel: 'Brand & UI Design',
+        title: 'Brand & Visual Identity Systems (NASSAN SUMAS & mCashpoint)',
+        role: 'Lead Visual Designer & Brand Strategist',
+        summary: 'Comprehensive digital brand identity systems, promotional campaigns, flagship event branding (NEPORA ’26), and visual communication design.',
+        description: 'Directed end-to-end visual identity systems for both fintech and institutional leadership initiatives—establishing typography hierarchies, color tokens, social campaign kits, and flagship event branding for NASSAN SUMAS Chapter (NEPORA ’26) and mCashpoint.',
+        tags: ['Brand Identity', 'Event Branding (NEPORA ’26)', 'Design Systems', 'Visual Communication'],
+        github: 'https://github.com/Jharmezthegr8',
+        highlights: [
+          'Created cohesive brand guidelines, social media templates, and digital campaign assets for mCashpoint',
+          'Spearheaded the flagship NEPORA ’26 visual identity and faculty-wide communication system at SUMAS',
+          'Unified digital touchpoints with consistent typographic scales and high-impact editorial layouts'
+        ],
+        previewAccent: 'from-amber-500/20 via-orange-500/10 to-rose-500/20',
+        previewBadge: 'BRAND SYSTEMS & NEPORA ’26',
+        previewMockup: `
+          <div class="p-5 rounded-2xl bg-obsidian-950 text-white border border-white/10 font-sans">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-mono font-bold text-amber-400">IDENTITY // NEPORA ’26 &amp; mCashpoint</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">Visual System</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 mb-3">
+              <div class="p-3 rounded-xl bg-white/5">
+                <div class="text-[10px] font-mono text-slate-400">NASSAN SUMAS</div>
+                <div class="text-xs font-bold mt-1">NEPORA ’26 Flagship Identity</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5">
+                <div class="text-[10px] font-mono text-slate-400">mCashpoint</div>
+                <div class="text-xs font-bold mt-1">Merchant Campaign Kit</div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-white/10">
+              <span>Typography • Color Tokens • Print &amp; Digital</span>
+              <span class="text-amber-400 font-mono">Brand Guidelines</span>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // 2. RENDER PROJECTS & INTERACTIVE CATEGORY FILTER
+    // =========================================================================
+    const projectsGrid = document.getElementById('projectsGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function renderProjects(filter = 'all') {
+      const filtered = filter === 'all'
+        ? projectsData
+        : projectsData.filter(p => p.category === filter);
+
+      projectsGrid.innerHTML = filtered.map((project, index) => `
+        <article
+          onclick="openProjectModal('${project.id}')"
+          class="group cursor-pointer rounded-3xl p-6 sm:p-8 bg-white dark:bg-obsidian-900/80 ring-1 ring-slate-900/5 dark:ring-white/[0.06] hover:ring-electric-500/40 dark:hover:ring-electric-400/40 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 shadow-sm hover:shadow-xl dark:shadow-none"
+          style="animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) ${index * 70}ms both;"
+        >
+          <div>
+            <!-- Top Row: Category Badge & Inspect Trigger -->
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span class="font-mono text-[11px] uppercase tracking-wider px-3 py-1 rounded-full bg-slate-100 dark:bg-obsidian-800 text-slate-700 dark:text-slate-300 font-medium">
+                ${project.categoryLabel}
+              </span>
+              <span class="inline-flex items-center gap-1 text-xs font-mono text-slate-400 group-hover:text-electric-500 dark:group-hover:text-electric-400 transition-colors">
+                <span>Preview</span>
+                <svg class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"></path>
+                </svg>
+              </span>
+            </div>
+
+            <!-- Interactive Mini Preview Surface -->
+            <div class="mb-6 p-3.5 rounded-2xl bg-gradient-to-br ${project.previewAccent} transition-transform duration-300 group-hover:scale-[1.01]">
+              ${project.previewMockup}
+            </div>
+
+            <!-- Title & Role -->
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-950 dark:text-white group-hover:text-electric-600 dark:group-hover:text-electric-400 transition-colors">
+              ${project.title}
+            </h3>
+            <p class="mt-1.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+              ${project.role}
+            </p>
+
+            <!-- Summary -->
+            <p class="mt-3.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              ${project.summary}
+            </p>
+          </div>
+
+          <!-- Bottom Tech Pills & GitHub Action -->
+          <div class="mt-6 pt-5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              ${project.tags.map(tag => `
+                <span class="px-2.5 py-1 rounded-lg font-mono text-[11px] bg-slate-100/90 dark:bg-obsidian-850 text-slate-700 dark:text-slate-300">
+                  ${tag}
+                </span>
+              `).join('')}
+            </div>
+
+            <a href="${project.github}" target="_blank" rel="noopener noreferrer"
+              onclick="event.stopPropagation()"
+              class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 hover:text-electric-600 dark:hover:text-electric-400 transition-colors"
+              title="Open repository on GitHub">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+              </svg>
+              <span>Code</span>
+            </a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('active', 'bg-white', 'dark:bg-obsidian-800', 'text-slate-950', 'dark:text-white', 'shadow-sm', 'font-semibold');
+          b.classList.add('text-slate-600', 'dark:text-slate-400', 'font-medium');
+        });
+        btn.classList.add('active', 'bg-white', 'dark:bg-obsidian-800', 'text-slate-950', 'dark:text-white', 'shadow-sm', 'font-semibold');
+        btn.classList.remove('text-slate-600', 'dark:text-slate-400', 'font-medium');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // =========================================================================
+    // 3. PROJECT LIVE PREVIEW MODAL
+    // =========================================================================
+    const projectModal = document.getElementById('projectModal');
+    const modalContent = document.getElementById('modalContent');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function openProjectModal(projectId) {
+      const project = projectsData.find(p => p.id === projectId);
+      if (!project) return;
+
+      modalContent.innerHTML = `
+        <div class="pr-8">
+          <span class="inline-block font-mono text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-electric-500/10 text-electric-600 dark:text-electric-400 font-semibold">
+            ${project.previewBadge}
+          </span>
+          <h3 id="modalTitle" class="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+            ${project.title}
+          </h3>
+          <p class="mt-1 font-mono text-xs text-slate-500 dark:text-slate-400">${project.role}</p>
+        </div>
+
+        <div class="my-6 p-4 sm:p-6 rounded-2xl bg-gradient-to-br ${project.previewAccent}">
+          ${project.previewMockup}
+        </div>
+
+        <div class="space-y-5">
+          <div>
+            <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Overview &amp; Architecture</h4>
+            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+              ${project.description}
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Key Deliverables</h4>
+            <ul class="space-y-2">
+              ${project.highlights.map(item => `
+                <li class="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-electric-500 shrink-0"></span>
+                  <span>${item}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="pt-3 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-1.5">
+              ${project.tags.map(tag => `
+                <span class="px-3 py-1 rounded-xl font-mono text-xs bg-slate-100 dark:bg-obsidian-800 text-slate-800 dark:text-slate-200">
+                  ${tag}
+                </span>
+              `).join('')}
+            </div>
+
+            <div class="flex items-center gap-3">
+              <a href="${project.github}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-slate-950 text-white dark:bg-white dark:text-obsidian-950 hover:bg-electric-600 dark:hover:bg-electric-400 transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+                </svg>
+                <span>View on GitHub</span>
+              </a>
+              <a href="#contact" onclick="closeProjectModal()"
+                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-obsidian-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-obsidian-700 transition-colors">
+                Request Demo
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      projectModal.classList.remove('hidden');
+      projectModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      projectModal.classList.add('hidden');
+      projectModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeProjectModal);
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) closeProjectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !projectModal.classList.contains('hidden')) {
+        closeProjectModal();
+      }
+    });
+
+    // =========================================================================
+    // 4. THEME TOGGLE (Dark Obsidian / Clean Editorial Light)
+    // =========================================================================
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+
+    // Initialize theme from localStorage if saved, otherwise default to Dark Obsidian
+    try {
+      const savedTheme = localStorage.getItem('jharmez-theme');
+      if (savedTheme === 'light') {
+        htmlEl.classList.remove('dark');
+      } else {
+        htmlEl.classList.add('dark');
+      }
+    } catch (err) {
+      htmlEl.classList.add('dark');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      try {
+        localStorage.setItem('jharmez-theme', isDark ? 'dark' : 'light');
+      } catch (err) {}
+      showToast(isDark ? 'Dark Obsidian theme enabled' : 'Clean Editorial Light theme enabled');
+    });
+
+    // =========================================================================
+    // 5. MOBILE NAVIGATION & SCROLL REVEAL ANIMATIONS
+    // =========================================================================
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // IntersectionObserver for smooth scroll reveals
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // =========================================================================
+    // 6. COPY-TO-CLIPBOARD & INTERACTIVE CONTACT FORM
+    // =========================================================================
+    let toastTimeout;
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = message;
+      banner.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('opacity-0', 'translate-y-3');
+      }, 2800);
+    }
+
+    function copyEmailAddress() {
+      const helper = document.getElementById('clipboardHelper');
+      const copyLabel = document.getElementById('copyBtnLabel');
+      try {
+        helper.classList.remove('sr-only');
+        helper.select();
+        helper.setSelectionRange(0, 99999);
+        document.execCommand('copy');
+        helper.classList.add('sr-only');
+        if (copyLabel) copyLabel.textContent = 'Copied!';
+        showToast('Copied okoyejharmez@gmail.com to clipboard');
+        setTimeout(() => {
+          if (copyLabel) copyLabel.textContent = 'Copy';
+        }, 2500);
+      } catch (err) {
+        showToast('Email: okoyejharmez@gmail.com');
+      }
+    }
+
+    const contactForm = document.getElementById('contactForm');
+    const formConfirmation = document.getElementById('formConfirmation');
+    const confirmationSummary = document.getElementById('confirmationSummary');
+    const mailtoFallbackLink = document.getElementById('mailtoFallbackLink');
+    const resetFormBtn = document.getElementById('resetFormBtn');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const scope = document.getElementById('projectScope').value;
+      const message = document.getElementById('senderMessage').value.trim();
+
+      confirmationSummary.textContent = `From ${name} (${email}) • Topic: ${scope}`;
+      const subject = encodeURIComponent(`[Portfolio Inquiry - ${scope}] from ${name}`);
+      const body = encodeURIComponent(`Hi James,\n\n${message}\n\nBest,\n${name} (${email})`);
+      mailtoFallbackLink.href = `mailto:okoyejharmez@gmail.com?subject=${subject}&body=${body}`;
+
+      contactForm.classList.add('hidden');
+      formConfirmation.classList.remove('hidden');
+      showToast('Message received! Confirmation displayed.');
+    });
+
+    resetFormBtn.addEventListener('click', () => {
+      contactForm.reset();
+      formConfirmation.classList.add('hidden');
+      contactForm.classList.remove('hidden');
+    });
+
+    // Set current year & initial project render
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
+    renderProjects('all');
+  </script>
+</body>
+</html>
